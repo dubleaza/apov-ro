@@ -210,3 +210,12 @@ p, .legal-page li { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .lead-done h3 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; font-size: 1.8rem; letter-spacing: -.03em; }
 .direct-contact { margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); text-align: left; }
 .direct-contact a { font-weight: 700; white-space: nowrap; }
+.direct-contact p { margin-bottom: .8rem; }
+.direct-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; }
+.call-button {
+  display: inline-flex; align-items: center; gap: .55rem; min-height: 46px; padding: .6rem 1.2rem;
+  border: 1px solid var(--ink); color: var(--ink); text-decoration: none; font-weight: 700;
+  transition: background .15s, color .15s;
+}
+.call-button:hover { background: var(--ink); color: var(--paper); }
+.mail-link { font-weight: 700; text-underline-offset: .2em; }
