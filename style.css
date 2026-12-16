@@ -219,3 +219,5 @@ p, .legal-page li { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 }
 .call-button:hover { background: var(--ink); color: var(--paper); }
 .mail-link { font-weight: 700; text-underline-offset: .2em; }
+.hero-actions { margin-top: .5rem; gap: .7rem; clear: both; }
+.hero-actions .contact-link { margin-top: 0; }
