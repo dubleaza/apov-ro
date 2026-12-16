@@ -162,3 +162,13 @@ p:last-child { margin-bottom: 0; }
   .chapter-right { background-position: right bottom; }
   .chapter:last-child { background: none; }
 }
+
+/* Logo și text aliniat la ambele capete */
+.wordmark { display: inline-flex; align-items: center; }
+.wordmark .logo-mark { width: auto; height: 34px; margin-right: .55rem; }
+.wordmark > span:first-of-type { color: var(--accent); margin-inline: .25em; }
+p, .legal-page li { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.site-footer p, .contact-link { text-align: left; }
+@media (max-width: 510px) {
+  .wordmark .logo-mark { height: 28px; }
+}
