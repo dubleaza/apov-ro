@@ -172,3 +172,41 @@ p, .legal-page li { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 @media (max-width: 510px) {
   .wordmark .logo-mark { height: 28px; }
 }
+
+/* Formular de contact în pași */
+.lead-form { margin-top: 1.6rem; }
+.lead-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.lead-progress { font-size: .8125rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: .8rem; text-align: left; }
+.lead-form:not(.is-js) .lead-progress, .lead-form:not(.is-js) .lead-nav { display: none; }
+.lead-step { border: 0; padding: 0; margin: 0 0 1.4rem; min-width: 0; }
+.lead-step legend { padding: 0; margin-bottom: .9rem; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.45rem, 2.2vw, 2rem); letter-spacing: -.03em; line-height: 1.15; }
+.chips { display: flex; flex-wrap: wrap; gap: .55rem; }
+.chips label { position: relative; cursor: pointer; }
+.chips input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.chips span {
+  display: inline-flex; align-items: center; min-height: 46px; padding: .55rem 1rem;
+  border: 1px solid var(--ink); background: transparent; font-weight: 700; font-size: .95rem;
+  transition: background .15s, color .15s;
+}
+.chips label:hover span { background: var(--paper); }
+.chips input:checked + span { background: var(--ink); color: var(--paper); }
+.chips input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+.field { display: block; font-weight: 700; font-size: .95rem; margin-bottom: 1rem; }
+.field span { color: var(--muted); font-weight: 400; }
+.field input {
+  display: block; width: 100%; max-width: 420px; margin-top: .35rem; min-height: 48px;
+  padding: .6rem .8rem; font: inherit; font-weight: 400; color: var(--ink);
+  background: var(--paper); border: 1px solid var(--ink); border-radius: 0;
+}
+.field input:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lead-step .contact-link { border: 0; cursor: pointer; font-family: inherit; }
+.lead-step .contact-link:disabled { opacity: .6; cursor: wait; }
+.lead-note { font-size: .875rem; color: var(--muted); margin-top: .9rem; text-align: left; }
+.lead-nav { min-height: 2rem; }
+.lead-back { background: none; border: 0; padding: .3rem 0; font: inherit; font-size: .9rem; color: var(--muted); cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+.lead-back:hover { color: var(--accent); }
+.lead-error { color: var(--accent); font-weight: 700; text-align: left; }
+.lead-done { margin-top: 1.6rem; padding: 1.4rem 1.5rem; background: var(--paper); border-left: 3px solid var(--accent); }
+.lead-done h3 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; font-size: 1.8rem; letter-spacing: -.03em; }
+.direct-contact { margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); text-align: left; }
+.direct-contact a { font-weight: 700; white-space: nowrap; }

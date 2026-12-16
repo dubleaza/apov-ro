@@ -43,6 +43,7 @@
         "logo": "https://apov.ro/logo-apov.png",
         "description": "Audit de oameni și cultură organizațională pentru firme: un consultant din afară stă câteva zile în firmă, printre angajați, și livrează un raport cu tiparele din echipă, talentele ascunse și deciziile amânate.",
         "email": "office@apov.ro",
+        "telephone": "+40753111521",
         "areaServed": { "@type": "Country", "name": "România" },
         "address": { "@type": "PostalAddress", "addressLocality": "Brașov", "addressRegion": "Brașov", "addressCountry": "RO" },
         "founder": { "@id": "https://apov.ro/#claudiu" },
@@ -83,6 +84,7 @@
   }
   </script>
   <script src="sculpture.js" defer></script>
+  <script src="contact.js" defer></script>
 </head>
 <body id="start">
   <header class="masthead">
@@ -198,8 +200,72 @@
       <section class="editorial-section" id="contact">
         <h2>Ai o decizie despre oameni pe masă?</h2>
         <div class="editorial-copy">
-          <p>Scrie-mi câteva rânduri despre situația ta. Prima discuție este între patru ochi și nu te obligă la nimic.</p>
-          <a class="contact-link" href="mailto:office@apov.ro">office@apov.ro</a>
+          <p>Trei întrebări, fără nimic de scris. Prima discuție este între patru ochi și nu te obligă la nimic.</p>
+
+          <form class="lead-form" id="lead-form" action="https://formsubmit.co/office@apov.ro" method="POST" novalidate>
+            <input type="hidden" name="_subject" value="APoV · cerere nouă de pe site">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_next" value="https://apov.ro/#contact">
+            <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <p class="lead-progress" aria-live="polite"><span data-step-label>Pasul 1 din 4</span></p>
+
+            <fieldset class="lead-step" data-step="1">
+              <legend>Ce decizie ai pe masă?</legend>
+              <div class="chips">
+                <label><input type="radio" name="Decizia" value="Pe cine concediez" required><span>Pe cine concediez</span></label>
+                <label><input type="radio" name="Decizia" value="Pe cine promovez"><span>Pe cine promovez</span></label>
+                <label><input type="radio" name="Decizia" value="Pe cine angajez"><span>Pe cine angajez</span></label>
+                <label><input type="radio" name="Decizia" value="Cum restructurez"><span>Cum restructurez</span></label>
+                <label><input type="radio" name="Decizia" value="Cui las firma"><span>Cui las firma</span></label>
+                <label><input type="radio" name="Decizia" value="Nu știu exact, dar ceva nu merge"><span>Nu știu exact, dar ceva nu merge</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="lead-step" data-step="2">
+              <legend>Câți oameni ai în firmă?</legend>
+              <div class="chips">
+                <label><input type="radio" name="Oameni în firmă" value="Sub 20" required><span>Sub 20</span></label>
+                <label><input type="radio" name="Oameni în firmă" value="20–50"><span>20–50</span></label>
+                <label><input type="radio" name="Oameni în firmă" value="50–100"><span>50–100</span></label>
+                <label><input type="radio" name="Oameni în firmă" value="Peste 100"><span>Peste 100</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="lead-step" data-step="3">
+              <legend>De cât timp amâni decizia?</legend>
+              <div class="chips">
+                <label><input type="radio" name="De cât timp amână" value="Câteva săptămâni" required><span>Câteva săptămâni</span></label>
+                <label><input type="radio" name="De cât timp amână" value="Câteva luni"><span>Câteva luni</span></label>
+                <label><input type="radio" name="De cât timp amână" value="Peste un an"><span>Peste un an</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="lead-step" data-step="4">
+              <legend>Unde te găsesc?</legend>
+              <label class="field">E-mail
+                <input type="email" name="email" autocomplete="email" required>
+              </label>
+              <label class="field">Telefon <span>(opțional)</span>
+                <input type="tel" name="Telefon" autocomplete="tel" inputmode="tel">
+              </label>
+              <button type="submit" class="contact-link">Vreau o discuție</button>
+              <p class="lead-note">Răspunsurile ajung doar la mine. Detalii în <a href="/confidentialitate">politica de confidențialitate</a>.</p>
+            </fieldset>
+
+            <div class="lead-nav">
+              <button type="button" class="lead-back" data-back>← Înapoi</button>
+            </div>
+            <p class="lead-error" role="alert" hidden></p>
+          </form>
+
+          <div class="lead-done" id="lead-done" hidden tabindex="-1">
+            <h3>Am primit.</h3>
+            <p>Te contactez în cel mult o zi lucrătoare.</p>
+          </div>
+
+          <p class="direct-contact">Preferi să vorbim direct? <a href="tel:+40753111521">0753 111 521</a> · <a href="mailto:office@apov.ro">office@apov.ro</a></p>
         </div>
       </section>
     </div>
@@ -207,7 +273,7 @@
 
   <footer class="shell site-footer">
     <p>APoV · <span lang="en">Another Point of View</span> · Brașov</p>
-    <p class="legal-entity">Serviciu prestat de MUSKOX INTERNATIONAL S.R.L. · CUI 42976383 · Nr. Reg. Com. J2020001655083 · Str. Carpaților nr. 65, bl. P3, sc. A, ap. 2, Brașov · <a href="mailto:office@apov.ro">office@apov.ro</a></p>
+    <p class="legal-entity">Serviciu prestat de MUSKOX INTERNATIONAL S.R.L. · CUI 42976383 · Nr. Reg. Com. J2020001655083 · Str. Carpaților nr. 65, bl. P3, sc. A, ap. 2, Brașov · <a href="tel:+40753111521">0753 111 521</a> · <a href="mailto:office@apov.ro">office@apov.ro</a></p>
     <nav class="legal-nav" aria-label="Informații legale">
       <a href="/confidentialitate">Confidențialitate</a>
       <a href="/cookies">Cookies</a>
