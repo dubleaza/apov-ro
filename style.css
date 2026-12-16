@@ -104,6 +104,23 @@ p:last-child { margin-bottom: 0; }
   font-size: .875rem;
 }
 
+.site-footer p { margin: 0 0 .4rem; }
+.legal-entity { font-size: .8125rem; }
+.legal-nav { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin-top: .6rem; }
+.legal-nav a { text-underline-offset: .2em; }
+.legal-nav a:hover, .legal-entity a:hover { color: var(--accent); }
+
+.legal-page { padding-block: clamp(40px, 7vw, 96px); }
+.legal-page article { max-width: 72ch; }
+.legal-page h1 { font-size: clamp(2.2rem, 4vw, 3.6rem); margin-bottom: .4em; }
+.legal-page h2 { font-size: clamp(1.5rem, 2.2vw, 2rem); letter-spacing: -.03em; margin: 2.2rem 0 .7rem; }
+.legal-page .updated { color: var(--muted); font-size: .9rem; margin-bottom: 2rem; }
+.legal-page ul { padding-left: 1.2rem; margin: 0 0 1em; }
+.legal-page li { margin-bottom: .35rem; }
+.legal-page table { border-collapse: collapse; width: 100%; margin: 0 0 1em; font-size: .95rem; }
+.legal-page th, .legal-page td { text-align: left; padding: .55rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.back-link { display: inline-block; margin-top: 2.4rem; }
+
 @media (max-width: 800px) {
   :root { --header-height: 62px; }
   .sculpture-stage { display: none; }

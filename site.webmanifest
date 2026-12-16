@@ -1,0 +1,12 @@
+{
+  "name": "APoV · Another Point of View",
+  "short_name": "APoV",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f2ede3",
+  "theme_color": "#f2ede3",
+  "icons": [
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
