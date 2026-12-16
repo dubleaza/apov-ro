@@ -124,7 +124,9 @@ p:last-child { margin-bottom: 0; }
 @media (max-width: 800px) {
   :root { --header-height: 62px; }
   .sculpture-stage { display: none; }
-  .mobile-motion .sculpture-stage { display: block; position: absolute; inset: 0; height: auto; }
+  .mobile-motion .sculpture-stage {
+    display: block; position: absolute; grid-area: auto; align-self: stretch; inset: 0; height: 100%;
+  }
   .mobile-motion .artwork {
     inset: 0 auto auto 0; width: var(--mobile-width); aspect-ratio: 620 / 660;
     transform: translate3d(var(--mobile-x), var(--mobile-y), 0);
