@@ -4,17 +4,23 @@
   const steps = [...form.querySelectorAll('.lead-step')];
   const label = form.querySelector('[data-step-label]');
   const back = form.querySelector('[data-back]');
+  const next = form.querySelector('[data-next]');
   const error = form.querySelector('.lead-error');
   const done = document.getElementById('lead-done');
   let current = 0;
+  let advanceTimer;
+  const hasAnswer = (step) => Boolean(step.querySelector('input[type="radio"]:checked'));
 
   form.classList.add('is-js');
 
   const show = (i, focus) => {
+    clearTimeout(advanceTimer);
     current = i;
     steps.forEach((s, n) => { s.hidden = n !== i; });
     label.textContent = `Pasul ${i + 1} din ${steps.length}`;
     back.hidden = i === 0;
+    next.hidden = i === steps.length - 1;
+    next.disabled = next.hidden || !hasAnswer(steps[i]);
     error.hidden = true;
     if (focus) {
       const target = steps[i].querySelector('input:not([type=hidden])');
@@ -24,11 +30,17 @@
 
   steps.slice(0, -1).forEach((step, i) => {
     step.addEventListener('change', (e) => {
-      if (e.target.type === 'radio') setTimeout(() => show(i + 1, true), 180);
+      if (e.target.type !== 'radio' || current !== i) return;
+      clearTimeout(advanceTimer);
+      next.disabled = false;
+      advanceTimer = setTimeout(() => show(i + 1, true), 180);
     });
   });
 
   back.addEventListener('click', () => show(Math.max(0, current - 1), true));
+  next.addEventListener('click', () => {
+    if (current < steps.length - 1 && hasAnswer(steps[current])) show(current + 1, true);
+  });
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();

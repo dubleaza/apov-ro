@@ -27,11 +27,15 @@ let loading = 0;
 const framePath = (index) => `detail/bust-${String(index).padStart(2, "0")}.webp`;
 const clamp = (value) => Math.max(0, Math.min(1, value));
 const ease = (value) => value * value * (3 - 2 * value);
+const mix = (start, end, amount) => start + (end - start) * amount;
 
 function measure() {
   const offset = header.offsetHeight + Math.min(140, window.innerHeight * 0.15);
-  chapterPositions = chapters.map((chapter) =>
-    Math.max(0, chapter.getBoundingClientRect().top + window.scrollY - offset));
+  chapterPositions = narrow.matches
+    ? inlineBusts.map((image, index) => index === 0 ? 0 : Math.max(0,
+      image.getBoundingClientRect().top + window.scrollY - Math.max(offset, window.innerHeight * 0.43)))
+    : chapters.map((chapter) =>
+      Math.max(0, chapter.getBoundingClientRect().top + window.scrollY - offset));
   queueDraw();
 }
 
@@ -44,7 +48,7 @@ function readingPosition() {
   const start = chapterPositions[next - 1];
   const distance = chapterPositions[next] - start;
   const fraction = clamp((window.scrollY - start) / distance);
-  const movement = ease(clamp((fraction - 0.25) / 0.64));
+  const movement = ease(clamp(narrow.matches ? (fraction - 0.16) / 0.76 : (fraction - 0.25) / 0.64));
   return stops[next - 1] + (stops[next] - stops[next - 1]) * movement;
 }
 
@@ -67,17 +71,18 @@ function loadFrame(index) {
     // Keep the closest successfully loaded angle visible.
   }).finally(() => {
     loading--;
-    if (!narrow.matches) loadNearby();
+    loadNearby();
   });
 }
 
 function loadNearby() {
   const target = Math.round(progress * lastFrame);
-  const preferred = motion.matches ? keyFrames : [
-    target, ...keyFrames, target + 1, target - 1, target + 2, target - 2, ...orbitPreview,
-    ...Array.from({ length: lastFrame + 1 }, (_, index) => index)
-      .sort((a, b) => Math.abs(a - target) - Math.abs(b - target))
-  ];
+  const neighbors = [0, 1, -1, 2, -2, 3, -3, 4, -4].map((offset) => target + offset);
+  const preferred = motion.matches ? keyFrames : narrow.matches
+    ? [...neighbors, ...keyFrames]
+    : [...neighbors, ...keyFrames, ...orbitPreview,
+      ...Array.from({ length: lastFrame + 1 }, (_, index) => index)
+        .sort((a, b) => Math.abs(a - target) - Math.abs(b - target))];
   for (const index of preferred) {
     if (loading >= 4) break;
     if (index >= 0 && index <= lastFrame && !requested.has(index)) loadFrame(index);
@@ -108,33 +113,34 @@ function artPosition(position) {
   return left + (right - left) * ease(clamp((position - start) / (end - start)));
 }
 
-function drawInline() {
-  for (const image of inlineBusts) {
-    const { top, bottom } = image.getBoundingClientRect();
-    const baseFrame = Number(image.dataset.frame);
-    if (bottom < header.offsetHeight || top > window.innerHeight) continue;
-    const visibility = clamp((window.innerHeight - top) / (window.innerHeight * 0.65));
-    const sweep = ease(visibility);
-    let index = baseFrame;
-    if (!motion.matches) {
-      index = image.classList.contains("inline-detail")
-        ? baseFrame - Math.round(11 * (1 - sweep))
-        : Math.max(0, Math.min(lastFrame, baseFrame + Math.round((sweep - 0.5) * 12)));
-    }
-    if (frames.has(index) || index === baseFrame) {
-      const source = framePath(index);
-      if (image.getAttribute("src") !== source) image.src = source;
-    } else if (loading < 4 && !requested.has(index)) {
-      loadFrame(index);
-    }
-  }
+function placeMobile(position) {
+  const end = stops.findIndex((stop, index) => index > 0 && position <= stop);
+  const start = end - 1;
+  const fraction = clamp((position - stops[start]) / (stops[end] - stops[start]));
+  const first = inlineBusts[start].getBoundingClientRect();
+  const next = inlineBusts[end].getBoundingClientRect();
+  const bounds = exhibition.getBoundingClientRect();
+  const height = mix(first.height, next.height, fraction);
+  const width = mix(first.width, next.width, fraction);
+  const left = mix(first.left, next.left, fraction);
+  const naturalTop = mix(first.top, next.top, fraction);
+  const top = Math.min(window.innerHeight - height - 12, Math.max(header.offsetHeight, naturalTop));
+  const between = Math.sin(Math.PI * fraction);
+  const offset = Math.abs(naturalTop - top);
+  const opacity = (1 - 0.6 * between) * (1 - 0.7 * ease(clamp(offset / Math.max(height, 1))));
+
+  artwork.style.setProperty("--mobile-x", `${left - bounds.left}px`);
+  artwork.style.setProperty("--mobile-y", `${top - bounds.top}px`);
+  artwork.style.setProperty("--mobile-width", `${width}px`);
+  artwork.style.setProperty("--mobile-opacity", opacity);
+  exhibition.classList.add("mobile-motion");
 }
 
 function draw() {
   pending = false;
-  if (narrow.matches) {
+  if (narrow.matches && motion.matches) {
+    exhibition.classList.remove("mobile-motion");
     playhead = undefined;
-    drawInline();
     return;
   }
 
@@ -145,6 +151,13 @@ function draw() {
   else playhead += (progress - playhead) * 0.27;
 
   paint(playhead * lastFrame);
+  if (narrow.matches) {
+    if (paintedFrame >= 0) placeMobile(playhead);
+    loadNearby();
+    if (playhead !== progress) queueDraw();
+    return;
+  }
+
   const horizontal = artPosition(playhead);
   const closing = ease(clamp((playhead - 0.91) / 0.09));
   artwork.style.setProperty("--art-x", horizontal);
@@ -162,6 +175,10 @@ poster.decode().then(() => {
 
 window.addEventListener("scroll", queueDraw, { passive: true });
 window.addEventListener("resize", measure);
+narrow.addEventListener("change", () => {
+  playhead = undefined;
+  measure();
+});
 motion.addEventListener("change", queueDraw);
 const layout = new ResizeObserver(measure);
 layout.observe(exhibition);
