@@ -42,8 +42,10 @@
     if (current < steps.length - 1 && hasAnswer(steps[current])) show(current + 1, true);
   });
 
+  let sending = false;
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (sending) return;
     const email = form.elements.email;
     if (!email.value || !email.checkValidity()) {
       error.textContent = 'Scrie o adresă de e-mail validă.';
@@ -53,9 +55,15 @@
     }
     if (form.elements._honey.value) return;
 
+    sending = true;
     const button = form.querySelector('button[type=submit]');
     button.disabled = true;
     button.textContent = 'Se trimite…';
+    back.disabled = true;
+    error.hidden = true;
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 20000);
 
     try {
       const data = Object.fromEntries(new FormData(form));
@@ -63,17 +71,24 @@
       const res = await fetch('https://formsubmit.co/ajax/office@apov.ro', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(data)
+        body: JSON.stringify(data),
+        signal: controller.signal
       });
-      if (!res.ok) throw new Error(res.status);
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || String(json.success) !== 'true') throw new Error(json.message || res.status);
       form.hidden = true;
       done.hidden = false;
-      done.focus();
+      done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      done.focus({ preventScroll: true });
     } catch {
+      sending = false;
       button.disabled = false;
+      back.disabled = false;
       button.textContent = 'Vreau o discuție';
-      error.innerHTML = 'Nu s-a putut trimite. Sună-mă la <a href="tel:+40753111521">0753 111 521</a> sau scrie-mi la <a href="mailto:office@apov.ro">office@apov.ro</a>.';
+      error.innerHTML = 'Mesajul nu a putut fi trimis. Sună-mă la <a href="tel:+40753111521">0753 111 521</a> sau scrie-mi la <a href="mailto:office@apov.ro">office@apov.ro</a>.';
       error.hidden = false;
+    } finally {
+      clearTimeout(timer);
     }
   });
 
