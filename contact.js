@@ -53,7 +53,7 @@
       email.focus();
       return;
     }
-    if (form.elements._honey.value) return;
+    if (form.elements._gotcha.value) return;
 
     sending = true;
     const button = form.querySelector('button[type=submit]');
@@ -67,15 +67,14 @@
 
     try {
       const data = Object.fromEntries(new FormData(form));
-      data._replyto = data.email;
-      const res = await fetch('https://formsubmit.co/ajax/office@apov.ro', {
+      const res = await fetch('https://formspree.io/f/xqpbddrz', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(data),
         signal: controller.signal
       });
       const json = await res.json().catch(() => ({}));
-      if (!res.ok || String(json.success) !== 'true') throw new Error(json.message || res.status);
+      if (!res.ok || json.ok === false || json.errors) throw new Error(res.status);
       form.hidden = true;
       done.hidden = false;
       done.scrollIntoView({ behavior: 'smooth', block: 'center' });
